@@ -1,0 +1,18 @@
+# Normalize line endings on commit; checkout as-is in the repo
+* text=auto eol=lf
+
+# Source files always LF
+*.py text eol=lf
+*.R text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.cfg text eol=lf
+
+# Windows script needs CRLF-friendly handling but keep LF in repo
+*.bat text eol=crlf
+
+# Binary artifacts - never touch
+*.tar.gz binary
+*.gz binary
+*.jf binary
+mKmer/smAnnotation/kraken2-report/kraken2-report binary

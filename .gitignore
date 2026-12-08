@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Pipeline outputs
+*.h5ad
+*.rds
+*.jf
+*.histo
+*.fq.gz
+*.fq
+
+# Environments / editors / OS
+.conda/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
