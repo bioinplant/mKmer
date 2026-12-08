@@ -7,7 +7,10 @@ Main function:
     This module chains the whole upstream part of the mKmer pipeline with a
     single command:
 
-        [1] umi_tools extract   : move barcode/UMI into the read name
+        [1] umi_tools whitelist + extract
+                                : build a cell-barcode whitelist (optional,
+                                  --cell-number) and move barcode/UMI into
+                                  the read name
         [2] RemoveDuplicates    : deduplicate reads by barcode+UMI identifier
         [3] smAnnotation        : kraken2 + bracken species annotation
         [4] jellyfish           : k-mer counting for each candidate K
@@ -46,6 +49,8 @@ Method:
         --no-plot         skip the KmerFrequency.png plot
         --threads <N>     threads for jellyfish (default 4)
         --jf-hash-size S  jellyfish hash size (default 100M)
+        --cell-number N   build a umi_tools whitelist of N high-quality cells
+                          and filter by it (see umi_tools.sh for the example)
         --umi-extra "..." extra options passed to umi_tools extract
 
     Note: --bc-pattern follows the umi_tools pattern syntax, e.g.
@@ -151,7 +156,7 @@ def preflight_check(args):
 
 
 def stage_umi_extract(args, stage_dir):
-    banner("Stage [1/8] umi_tools extract: move barcode/UMI into read name")
+    banner("Stage [1/8] umi_tools whitelist + extract: move barcode/UMI into read name")
     r1_out = os.path.join(stage_dir, 'R1_extracted.fq.gz')
     r2_out = os.path.join(stage_dir, 'R2_extracted.fq.gz')
     command = [
@@ -161,7 +166,22 @@ def stage_umi_extract(args, stage_dir):
         '--read2-in', args.fastq2,
         '--stdout', r1_out,
         '--read2-out', r2_out,
-    ] + shlex.split(args.umi_extra or '')
+    ]
+    if args.cell_number is not None:
+        # High-quality cell filtering: build a cell-barcode whitelist first,
+        # then keep only the reads whose barcode is in the whitelist.
+        whitelist = os.path.join(stage_dir, 'whitelist.txt')
+        run_tool(['umi_tools', 'whitelist',
+                  '--stdin', args.fastq1,
+                  '--bc-pattern', args.bc_pattern,
+                  '--set-cell-number', str(args.cell_number),
+                  '--log2stderr'],
+                 'umi_tools whitelist', stdout_file=whitelist)
+        print("[KmerAuto] Cell barcode whitelist (%d cells) written to %s"
+              % (args.cell_number, whitelist))
+        command += ['--filter-cell-barcode', '--whitelist', whitelist]
+    if args.umi_extra:
+        command += shlex.split(args.umi_extra)
     run_tool(command, 'umi_tools extract')
     print("[KmerAuto] Extracted R2 written to %s" % r2_out)
     return r2_out
@@ -292,6 +312,9 @@ def main(argv):
                        help="umi_tools barcode/UMI pattern, e.g. CCCC...NNNNNNNN (20bp barcode + 8bp UMI)")
     group.add_argument('--umi-extra', type=str, default=None,
                        help="extra options passed to umi_tools extract")
+    group.add_argument('--cell-number', type=int, default=None,
+                       help="number of high-quality cells for umi_tools whitelist "
+                            "filtering (e.g. 15000); omit to extract without whitelist")
     group.add_argument('--skip-umi', action='store_true',
                        help="input --fastq2 is already the extracted R2 fastq")
     group.add_argument('--db', type=str, default=None,

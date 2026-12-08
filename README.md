@@ -50,7 +50,7 @@ mKmer KmerAuto --fastq1 raw_R1.fq.gz --fastq2 raw_R2.fq.gz \
                --db /path/to/kracken2_db/ncbi_standard_8 \
                --output matrix
 ```
-Useful flags: `--skip-umi` (input is already an extracted R2 fastq), `--skip-annotation` (no kraken2 database), `--bestK <K>` / `--topkmer <N>` (force values), `--no-plot`, `--threads`, `--jf-hash-size`, `--umi-extra "..."` (extra umi_tools options).
+Useful flags: `--skip-umi` (input is already an extracted R2 fastq), `--skip-annotation` (no kraken2 database), `--bestK <K>` / `--topkmer <N>` (force values), `--no-plot`, `--threads`, `--jf-hash-size`, `--cell-number <N>` (build a umi_tools whitelist of N high-quality cells and filter by it, same as the example in `umi_tools.sh`), `--umi-extra "..."` (extra umi_tools options).
 
 #### [1] High quality cells are filtered by umi_tools ###
 Refer to the umi_tools.sh file for the code corresponding to the example data. Different data sources may need different parameters, you may refer to specific changes umi_tools official website (https://github.com/CGATOxford/UMI-tools).
