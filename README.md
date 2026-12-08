@@ -16,6 +16,15 @@ For mKmer (v.1.0.0), Anaconda3-2023.07-2-Linux-x86_64, R (v4.3.2) and Python (v3
 ---
 
 ## Installation
+#### Quick install (Python package only) ####
+```
+$ pip install git+https://github.com/bioinplant/mKmer.git@v1.0.0
+```
+This installs the mKmer command-line tool with its Python dependencies.
+Running the full pipeline additionally requires external tools
+(kraken2, bracken, jellyfish, meme, umi_tools, seqkit) and R packages -
+use the complete installation below, or install them via conda manually.
+
 #### [2024-08-31] Complete installation (The versions may not be exactly the same.) ####
 The installation of various packages depends on the conda.
 
