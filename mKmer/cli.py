@@ -36,5 +36,5 @@ def main():
     script_path = script_mapping[command]
     subprocess.run(["python", script_path] + sys.argv[2:])
 
-if __name__ == "__&#8203;main__":
+if __name__ == "__main__":
     main()
