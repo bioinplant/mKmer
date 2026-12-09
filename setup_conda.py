@@ -39,5 +39,5 @@ def main():
     print("    pip install .")
 
 
-if __name__ == "__&#8203;main__":
+if __name__ == "__main__":
     main()
