@@ -2,7 +2,6 @@ from setuptools import setup
 
 setup(
     name="mKmer",
-    version="1.0.0",
     packages=[
         'mKmer',
         'mKmer.KmerAuto',
